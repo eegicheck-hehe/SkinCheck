@@ -6,7 +6,7 @@ from torchvision import models, transforms
 from PIL import Image
 import json
 from pathlib import Path
-
+import urllib.request
 BASE_DIR = Path(__file__).parent
 
 device = torch.device('cpu')
@@ -22,12 +22,22 @@ high_threshold = config['high_threshold']
 # Загрузка обученной модели
 @st.cache_resource
 def load_model():
+    model_path = BASE_DIR / 'model.pth'
+
+    if not model_path.exists():
+        url = (
+            'https://github.com/eegicheck-hehe/SkinCheck/'
+            'releases/download/v1.0/model.pth'
+        )
+
+        urllib.request.urlretrieve(url, model_path)
+
     model = models.resnet18(weights=None)
     model.fc = nn.Linear(512, 1)
 
     model.load_state_dict(
         torch.load(
-            BASE_DIR / 'model.pth',
+            model_path,
             map_location=device,
             weights_only=True
         )
