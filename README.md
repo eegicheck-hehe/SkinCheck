@@ -1,8 +1,6 @@
 # SkinCheck
 ML-based skin lesion assessment — educational project
 
-# SkinCheck
-
 Веб-приложение для предварительной оценки кожных образований по фотографиям с помощью нейронной сети.
 
 ## Приложение
